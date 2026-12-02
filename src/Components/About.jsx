@@ -1,58 +1,29 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-scroll";
-import { GrSecure } from "react-icons/gr";
-import { IoReloadOutline } from "react-icons/io5";
-import { TbSeo } from "react-icons/tb";
-import { TiTick } from "react-icons/ti";
-import { HiArrowRight } from "react-icons/hi";
+import { FaCheck } from "react-icons/fa";
 
-const FEATURES = [
-  {
-    title: "Responsive Design",
-    description: "Adapts cleanly across phones, tablets, and desktops.",
-    icon: TiTick,
-    iconBg: "bg-yellow-400 text-black border-yellow-300",
-    iconSize: "text-3xl p-2",
-    extraClass: "",
-  },
-  {
-    title: "SEO Optimized",
-    description: "Clean structure and metadata built for search visibility.",
-    icon: TbSeo,
-    iconBg: "bg-blue-600 text-white border-blue-400/50",
-    iconSize: "text-3xl p-2.5",
-    extraClass: "",
-  },
-  {
-    title: "Fast Loading",
-    description: "Lightweight components and snappy performance.",
-    icon: IoReloadOutline,
-    iconBg: "bg-yellow-400 text-black border-yellow-300",
-    iconSize: "text-3xl p-2.5",
-    extraClass: "animate-slow-spin",
-  },
-  {
-    title: "Secure & Reliable",
-    description: "Safe practices, dependable uptime, and steady care.",
-    icon: GrSecure,
-    iconBg: "bg-blue-600 text-white border-blue-400/50",
-    iconSize: "text-3xl p-2.5",
-    extraClass: "",
-  },
+const PILLS = [
+  "Responsive Design",
+  "SEO Optimized",
+  "Fast Loading",
+  "Secure & Reliable",
 ];
 
-const ABOUT_POINTS = [
+const PILLARS = [
   {
-    label: "Who We Are",
-    text: "Vrags Web Solutions is a startup dedicated to building modern, reliable, and innovative web solutions tailored for success.",
+    title: "Who we are",
+    description:
+      "Vrags Web Solutions is a startup dedicated to building modern, reliable, and innovative web solutions tailored for success.",
   },
   {
-    label: "Our Mission",
-    text: "To make digital transformation simple and impactful for startups and small businesses worldwide.",
+    title: "Our mission",
+    description:
+      "To make digital transformation simple and impactful for startups and small businesses worldwide.",
   },
   {
-    label: "Our Values",
-    text: "Creativity, transparency, and customer success guide everything we do. We aim to be your trusted digital partner.",
+    title: "Our values",
+    description:
+      "Creativity, transparency, and customer success guide everything we do. We aim to be your trusted digital partner.",
   },
 ];
 
@@ -89,7 +60,7 @@ const About = () => {
       className="relative py-20 bg-black text-white scroll-mt-20 overflow-x-clip border-t border-blue-600/30"
     >
       <style>{`
-        @keyframes aboutFadeUp {
+        @keyframes aboutSlideUp {
           from {
             opacity: 0;
             transform: translateY(24px) scale(0.98);
@@ -97,14 +68,6 @@ const About = () => {
           to {
             opacity: 1;
             transform: translateY(0) scale(1);
-          }
-        }
-        @keyframes slowSpin {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
           }
         }
         @keyframes aboutGlowPulse {
@@ -118,103 +81,97 @@ const About = () => {
           }
         }
         .animate-about-up {
-          animation: aboutFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-        }
-        .animate-slow-spin {
-          animation: slowSpin 7s linear infinite;
+          animation: aboutSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
         .animate-about-glow {
           animation: aboutGlowPulse 5.5s ease-in-out infinite;
         }
       `}</style>
 
-      {/* Subtle Ambient Blue & Yellow Glows */}
+      {/* Subtle Ambient Glows */}
       <div className="pointer-events-none absolute -top-10 left-1/4 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl animate-about-glow" />
       <div className="pointer-events-none absolute bottom-0 right-1/4 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl animate-about-glow" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Section Header */}
-        <div className="flex items-center justify-center gap-4 mb-16">
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-r from-transparent to-yellow-400 rounded-full" />
+        {/* Heading matching image */}
+        <div
+          style={{ animationDelay: isVisible ? "0ms" : "0ms" }}
+          className={`mb-10 ${isVisible ? "animate-about-up" : "opacity-0"}`}
+        >
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
-            About <span className="text-yellow-400">Us</span>
+            About <span className="text-yellow-400">Vrags Web Solutions</span>
           </h2>
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-l from-transparent to-yellow-400 rounded-full" />
         </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {FEATURES.map(
-            ({ title, description, icon: Icon, iconBg, iconSize, extraClass }, index) => (
-              <div
-                key={title}
-                style={{
-                  animationDelay: isVisible ? `${index * 110}ms` : "0ms",
-                }}
-                className={`group flex items-start gap-4 p-5 rounded-2xl bg-gradient-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 hover:border-yellow-400/80 hover:shadow-xl hover:shadow-yellow-400/10 transition-all duration-300 transform hover:-translate-y-1.5 ${
-                  isVisible ? "animate-about-up" : "opacity-0"
-                }`}
-              >
-                <div
-                  className={`shrink-0 ${iconBg} ${iconSize} rounded-xl border shadow-md group-hover:scale-110 transition-transform duration-300 flex items-center justify-center`}
-                >
-                  <Icon className={extraClass} />
-                </div>
-
-                <div>
-                  <h3 className="text-base font-bold text-white group-hover:text-yellow-400 transition-colors duration-300 mb-1">
-                    {title}
-                  </h3>
-                  <p className="text-white/75 text-xs sm:text-sm leading-relaxed">
-                    {description}
-                  </p>
-                </div>
-              </div>
-            )
-          )}
+        {/* 4 Checkmark Pill Cards matching image */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          {PILLS.map((label, index) => (
+            <div
+              key={label}
+              style={{
+                animationDelay: isVisible ? `${(index + 1) * 90}ms` : "0ms",
+              }}
+              className={`group flex items-center gap-3.5 px-5 py-4 rounded-2xl bg-gradient-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 hover:border-yellow-400/80 hover:shadow-lg hover:shadow-yellow-400/10 transition-all duration-300 transform hover:-translate-y-1 ${
+                isVisible ? "animate-about-up" : "opacity-0"
+              }`}
+            >
+              <span className="shrink-0 w-7 h-7 rounded-full bg-yellow-400 text-black flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform duration-300">
+                <FaCheck className="text-xs" />
+              </span>
+              <span className="text-sm sm:text-base font-bold text-white group-hover:text-yellow-400 transition-colors duration-300">
+                {label}
+              </span>
+            </div>
+          ))}
         </div>
 
-        {/* Content Box / Paragraphs */}
+        {/* 3 Pillar Cards matching image */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+          {PILLARS.map((pillar, index) => (
+            <div
+              key={pillar.title}
+              style={{
+                animationDelay: isVisible ? `${(index + 5) * 110}ms` : "0ms",
+              }}
+              className={`group rounded-2xl bg-gradient-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 hover:border-yellow-400/80 hover:shadow-xl hover:shadow-yellow-400/10 p-6 sm:p-7 transition-all duration-300 transform hover:-translate-y-1.5 ${
+                isVisible ? "animate-about-up" : "opacity-0"
+              }`}
+            >
+              <h3 className="text-lg sm:text-xl font-bold text-yellow-400 mb-3">
+                {pillar.title}
+              </h3>
+              <p className="text-white/85 text-sm sm:text-base leading-relaxed">
+                {pillar.description}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Statement matching image */}
         <div
           style={{
-            animationDelay: isVisible ? "380ms" : "0ms",
+            animationDelay: isVisible ? "820ms" : "0ms",
           }}
-          className={`max-w-4xl mx-auto bg-gradient-to-br from-blue-950/85 via-zinc-950 to-black border border-blue-500/35 hover:border-yellow-400/40 p-6 sm:p-10 rounded-3xl shadow-2xl space-y-6 transition-colors duration-300 ${
+          className={`flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 ${
             isVisible ? "animate-about-up" : "opacity-0"
           }`}
         >
-          <div className="space-y-5">
-            {ABOUT_POINTS.map(({ label, text }) => (
-              <div
-                key={label}
-                className="pl-4 border-l-2 border-yellow-400/50 hover:border-yellow-400 transition-colors duration-300"
-              >
-                <p className="text-white/90 text-base sm:text-lg leading-relaxed">
-                  <strong className="text-yellow-400 font-bold block sm:inline text-lg sm:text-xl mb-1 sm:mb-0 sm:mr-2">
-                    {label}:
-                  </strong>
-                  {text}
-                </p>
-              </div>
-            ))}
-          </div>
+          <p className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            Ready to grow online?{" "}
+            <span className="text-yellow-400">
+              Let’s build your vision together.
+            </span>
+          </p>
 
-          <div className="pt-6 border-t border-yellow-400/25 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-yellow-400 text-lg sm:text-2xl font-bold tracking-wide text-center sm:text-left">
-              Ready to grow online? Let’s build your vision together.
-            </p>
-
-            <Link
-              to="contact"
-              smooth={true}
-              duration={500}
-              offset={-80}
-              className="shrink-0 inline-flex items-center gap-2 px-5 py-3 bg-yellow-400 text-black font-extrabold text-sm rounded-xl shadow-lg shadow-yellow-400/20 hover:bg-yellow-300 transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
-            >
-              <span>Let’s Talk</span>
-              <HiArrowRight className="text-base" />
-            </Link>
-          </div>
+          <Link
+            to="contact"
+            smooth={true}
+            duration={500}
+            offset={-80}
+            className="w-fit px-6 py-3 rounded-xl bg-yellow-400 text-black font-extrabold text-sm shadow-lg shadow-yellow-400/20 hover:bg-yellow-300 transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+          >
+            Get Free Quote
+          </Link>
         </div>
       </div>
     </section>

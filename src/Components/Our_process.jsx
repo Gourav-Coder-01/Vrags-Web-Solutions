@@ -127,11 +127,11 @@ const Our_process = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex items-center justify-center gap-4 mb-16">
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-r from-transparent to-yellow-400 rounded-full" />
+          <div className="h-0.5 w-12 sm:w-24 bg-linear-to-r from-transparent to-yellow-400 rounded-full" />
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-center">
             Our <span className="text-yellow-400">Process</span>
           </h2>
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-l from-transparent to-yellow-400 rounded-full" />
+          <div className="h-0.5 w-12 sm:w-24 bg-linear-to-l from-transparent to-yellow-400 rounded-full" />
         </div>
 
         {/* Process Steps Grid */}
@@ -139,7 +139,7 @@ const Our_process = () => {
           {/* Animated Desktop Connector Line Behind Cards */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-16 left-[12%] right-[12%] h-0.5 bg-gradient-to-r from-blue-500 via-yellow-400 to-blue-500 animate-flow-line z-0"
+            className="hidden lg:block absolute top-16 left-[12%] right-[12%] h-0.5 bg-linear-to-r from-blue-500 via-yellow-400 to-blue-500 animate-flow-line z-0"
           />
 
           {STEPS.map((step, index) => {
@@ -150,14 +150,14 @@ const Our_process = () => {
                 style={{
                   animationDelay: isVisible ? `${index * 130}ms` : "0ms",
                 }}
-                className={`relative z-10 group bg-gradient-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-yellow-400/80 hover:shadow-2xl hover:shadow-yellow-400/10 transition-all duration-300 transform hover:-translate-y-2 ${
+                className={`relative z-10 group bg-linear-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-yellow-400/80 hover:shadow-2xl hover:shadow-yellow-400/10 transition-all duration-300 transform hover:-translate-y-2 ${
                   isVisible ? "animate-process-card" : "opacity-0"
                 }`}
               >
                 {/* Watermark Step Number in Background */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-4 right-5 text-5xl font-black text-white/[0.04] group-hover:text-yellow-400/10 transition-colors duration-300 select-none"
+                  className="pointer-events-none absolute top-4 right-5 text-5xl font-black text-white/4 group-hover:text-yellow-400/10 transition-colors duration-300 select-none"
                 >
                   {step.id}
                 </span>
@@ -190,7 +190,7 @@ const Our_process = () => {
 
                 {/* Bottom Decorative Line Accent */}
                 <div
-                  className={`mt-6 h-1 w-12 rounded-full bg-gradient-to-r ${step.lineColor} group-hover:w-full transition-all duration-500`}
+                  className={`mt-6 h-1 w-12 rounded-full bg-linear-to-r ${step.lineColor} group-hover:w-full transition-all duration-500`}
                 />
               </div>
             );

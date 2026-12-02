@@ -129,7 +129,7 @@ const Navbar = () => {
 
                     {/* Animated Bottom Underline */}
                     <span
-                      className={`pointer-events-none absolute left-0 -bottom-0.5 h-0.5 bg-gradient-to-r from-yellow-400 via-yellow-300 to-blue-400 rounded-full transition-all duration-300 ease-out ${
+                      className={`pointer-events-none absolute left-0 -bottom-0.5 h-0.5 bg-linear-to-r from-yellow-400 via-yellow-300 to-blue-400 rounded-full transition-all duration-300 ease-out ${
                         isActive
                           ? "w-full opacity-100"
                           : "w-0 opacity-0 group-hover:w-full group-hover:opacity-80"
@@ -174,7 +174,7 @@ const Navbar = () => {
 
         {/* Mobile Dropdown Menu with Staggered Slide-In */}
         {navOpen && (
-          <div className="md:hidden bg-gradient-to-b from-blue-950 to-black border-t border-yellow-400/30 shadow-2xl px-6 py-5">
+          <div className="md:hidden bg-linear-to-b from-blue-950 to-black border-t border-yellow-400/30 shadow-2xl px-6 py-5">
             <ul className="flex flex-col space-y-2.5 font-semibold text-base">
               {NAV_LINKS.map(({ to, label }, index) => {
                 const isActive = activeLink === to;

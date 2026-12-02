@@ -22,7 +22,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen bg-gradient-to-br from-black via-blue-950 to-black flex items-center justify-center px-4 sm:px-8 lg:px-16 pt-28 pb-16 overflow-x-clip border-b border-blue-600/30"
+      className="relative min-h-screen bg-linear-to-br from-black via-blue-950 to-black flex items-center justify-center px-4 sm:px-8 lg:px-16 pt-28 pb-16 overflow-x-clip border-b border-blue-600/30"
     >
       {/* Keyframes for smooth ambient & UI motion without extra libraries */}
       <style>{`
@@ -65,7 +65,7 @@ const Hero = () => {
           {/* Heading */}
           <h1 className="font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight text-white">
             Modern Websites <br className="hidden sm:inline" />
-            <span className="bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 via-yellow-300 to-white">
+            <span className="bg-clip-text text-transparent bg-linear-to-r from-yellow-400 via-yellow-300 to-white">
               That Grow Your Business
             </span>
           </h1>
@@ -105,7 +105,7 @@ const Hero = () => {
         <div className="w-full lg:w-1/2 flex flex-col items-center">
           <div className="relative w-full max-w-xl">
             {/* Glow Behind Showcase */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-blue-600/30 to-yellow-400/20 rounded-3xl blur-3xl -z-10 animate-hero-glow" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-tr from-blue-600/30 to-yellow-400/20 rounded-3xl blur-3xl -z-10 animate-hero-glow" />
 
             <div className="bg-black/85 border border-blue-500/40 rounded-3xl p-4 sm:p-6 shadow-2xl backdrop-blur-md space-y-4">
               {/* Top Header & Device Breakpoint Switcher */}
@@ -136,11 +136,11 @@ const Hero = () => {
               </div>
 
               {/* Animated Multi-Device Viewport */}
-              <div className="min-h-[300px] sm:min-h-[330px] flex flex-col items-center justify-center py-2">
+              <div className="min-h-75 sm:min-h-82.5 flex flex-col items-center justify-center py-2">
                 <div
                   className={`${
                     DEVICE_MODES.find((d) => d.id === device)?.widthClass
-                  } mx-auto transition-all duration-500 ease-out rounded-2xl border-2 border-blue-500/40 bg-gradient-to-b from-blue-950/90 to-zinc-950 p-4 shadow-xl ${
+                  } mx-auto transition-all duration-500 ease-out rounded-2xl border-2 border-blue-500/40 bg-linear-to-b from-blue-950/90 to-zinc-950 p-4 shadow-xl ${
                     isPlaying ? "animate-hero-float" : ""
                   }`}
                 >
@@ -161,7 +161,7 @@ const Hero = () => {
                     <div className="h-3 w-28 bg-yellow-400/90 rounded-full" />
                     <div className="h-2.5 w-full bg-white/20 rounded-full overflow-hidden">
                       <div
-                        className={`h-full bg-gradient-to-r from-yellow-400 to-blue-400 rounded-full ${
+                        className={`h-full bg-linear-to-r from-yellow-400 to-blue-400 rounded-full ${
                           isPlaying ? "animate-bar-sweep" : "w-3/4"
                         }`}
                       />

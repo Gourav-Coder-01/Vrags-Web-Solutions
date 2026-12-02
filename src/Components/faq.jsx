@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FAQS = [
   {
@@ -24,13 +24,33 @@ const FAQS = [
 ];
 
 const FAQ = () => {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
   const [openIndex, setOpenIndex] = useState(0);
   const [phone, setPhone] = useState("");
   const [result, setResult] = useState({ type: "", text: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   const toggleFAQ = (index) => {
-    setOpenIndex(openIndex === index ? null : index);
+    setOpenIndex((prev) => (prev === index ? null : index));
   };
 
   // Allow only numeric digits up to 10 characters
@@ -49,7 +69,10 @@ const FAQ = () => {
     const message = formData.get("message")?.trim();
 
     if (!name || !email || !message) {
-      setResult({ type: "error", text: "Please fill out all required fields." });
+      setResult({
+        type: "error",
+        text: "Please fill out all required fields.",
+      });
       return;
     }
 
@@ -103,28 +126,92 @@ const FAQ = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="contact"
-      className="py-20 bg-gradient-to-br from-blue-950 via-black to-blue-950 text-white scroll-mt-20 overflow-x-clip border-t border-blue-600/30 relative"
+      style={{
+        backgroundImage:
+          "radial-gradient(circle at 50% 18%, rgba(37, 99, 235, 0.22), rgba(10, 20, 48, 0.14) 45%, #000000 78%)",
+      }}
+      className="relative py-20 bg-black text-white scroll-mt-20 overflow-x-clip border-t border-blue-600/30"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <style>{`
+        @keyframes faqSectionUp {
+          from {
+            opacity: 0;
+            transform: translateY(24px) scale(0.98);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+        @keyframes faqGlowPulse {
+          0%, 100% {
+            opacity: 0.35;
+            transform: scale(0.96);
+          }
+          50% {
+            opacity: 0.65;
+            transform: scale(1.04);
+          }
+        }
+        @keyframes statusFadeIn {
+          from {
+            opacity: 0;
+            transform: translateY(6px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+      `}</style>
+
+      {/* Subtle Ambient Glows */}
+      <div
+        style={{ animation: "faqGlowPulse 5.5s ease-in-out infinite" }}
+        className="pointer-events-none absolute -top-10 left-1/4 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl"
+      />
+      <div
+        style={{ animation: "faqGlowPulse 5.5s ease-in-out infinite" }}
+        className="pointer-events-none absolute bottom-0 right-1/4 w-72 h-72 bg-yellow-400/10 rounded-full blur-3xl"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex items-center justify-center gap-4 mb-16">
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-r from-transparent to-yellow-400 rounded-full" />
+        <div
+          style={{
+            animation: isVisible
+              ? "faqSectionUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0ms both"
+              : "none",
+          }}
+          className={`flex items-center justify-center gap-4 mb-16 ${
+            isVisible ? "" : "opacity-0"
+          }`}
+        >
+          <div className="h-0.5 w-12 sm:w-24 bg-linear-to-r from-transparent to-yellow-400 rounded-full" />
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-center">
             Got Questions? <span className="text-yellow-400">Let's Connect</span>
           </h2>
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-l from-transparent to-yellow-400 rounded-full" />
+          <div className="h-0.5 w-12 sm:w-24 bg-linear-to-l from-transparent to-yellow-400 rounded-full" />
         </div>
 
         {/* Main Grid: FAQ & Contact Form */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
           {/* FAQ Accordion Section */}
-          <div className="space-y-6">
+          <div
+            style={{
+              animation: isVisible
+                ? "faqSectionUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 120ms both"
+                : "none",
+            }}
+            className={`space-y-6 ${isVisible ? "" : "opacity-0"}`}
+          >
             <div>
               <h3 className="text-2xl font-bold text-white mb-2">
                 Frequently Asked Questions
               </h3>
-              <p className="text-white/70 text-sm">
+              <p className="text-white/75 text-sm">
                 Quick answers to common questions about our web development
                 services.
               </p>
@@ -136,24 +223,28 @@ const FAQ = () => {
                 return (
                   <div
                     key={faq.question}
-                    className={`bg-black/80 border rounded-2xl overflow-hidden transition-all duration-300 ${
+                    style={{
+                      animation: isVisible
+                        ? `faqSectionUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) ${
+                            180 + index * 80
+                          }ms both`
+                        : "none",
+                    }}
+                    className={`bg-linear-to-br from-blue-950/75 via-zinc-950 to-black border rounded-2xl overflow-hidden transition-all duration-300 ${
                       isOpen
-                        ? "border-yellow-400/70 shadow-lg shadow-yellow-400/5"
-                        : "border-blue-500/30 hover:border-blue-400/60"
+                        ? "border-yellow-400/75 shadow-lg shadow-yellow-400/10"
+                        : "border-blue-500/30 hover:border-yellow-400/50"
                     }`}
                   >
                     <button
                       type="button"
                       onClick={() => toggleFAQ(index)}
                       aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between p-5 text-left font-semibold text-white hover:text-yellow-400 transition-colors focus:outline-none cursor-pointer"
+                      className="w-full flex items-center justify-between gap-4 p-5 text-left font-semibold text-white hover:text-yellow-400 transition-colors duration-300 focus:outline-none cursor-pointer group"
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="text-yellow-400 text-lg">✔</span>
-                        {faq.question}
-                      </span>
+                      <span>{faq.question}</span>
                       <svg
-                        className={`w-5 h-5 shrink-0 transform transition-transform duration-300 text-yellow-400 ${
+                        className={`w-5 h-5 shrink-0 transform transition-transform duration-300 ease-out text-yellow-400 ${
                           isOpen ? "rotate-180" : ""
                         }`}
                         fill="none"
@@ -169,11 +260,20 @@ const FAQ = () => {
                       </svg>
                     </button>
 
-                    {isOpen && (
-                      <div className="px-5 pb-5 text-white/85 text-sm sm:text-base border-t border-blue-500/20 pt-3 leading-relaxed">
-                        {faq.answer}
+                    {/* Smooth Grid-Row Accordion Transition */}
+                    <div
+                      className={`grid transition-all duration-300 ease-in-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 pb-5 text-white/85 text-sm sm:text-base border-t border-blue-500/20 pt-3 leading-relaxed">
+                          {faq.answer}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </div>
                 );
               })}
@@ -181,12 +281,21 @@ const FAQ = () => {
           </div>
 
           {/* Professional Contact Form */}
-          <div className="bg-black/90 border border-blue-500/35 p-6 sm:p-8 rounded-3xl shadow-2xl relative">
+          <div
+            style={{
+              animation: isVisible
+                ? "faqSectionUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 220ms both"
+                : "none",
+            }}
+            className={`bg-linear-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/35 hover:border-yellow-400/40 p-6 sm:p-8 rounded-3xl shadow-2xl transition-colors duration-300 relative ${
+              isVisible ? "" : "opacity-0"
+            }`}
+          >
             <div className="mb-6">
               <h3 className="text-2xl font-bold text-white mb-1">
                 Get Free <span className="text-yellow-400">Quote</span>
               </h3>
-              <p className="text-white/70 text-sm">
+              <p className="text-white/75 text-sm">
                 Fill out the form below and we'll get back to you within 24
                 hours.
               </p>
@@ -201,7 +310,7 @@ const FAQ = () => {
                   type="text"
                   name="name"
                   placeholder="Gourav Kumar"
-                  className="w-full bg-blue-950/30 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all text-sm"
+                  className="w-full bg-blue-950/35 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/25 transition-all duration-300 text-sm"
                   required
                 />
               </div>
@@ -214,7 +323,7 @@ const FAQ = () => {
                   type="email"
                   name="email"
                   placeholder="gourav@example.com"
-                  className="w-full bg-blue-950/30 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all text-sm"
+                  className="w-full bg-blue-950/35 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/25 transition-all duration-300 text-sm"
                   required
                 />
               </div>
@@ -231,7 +340,7 @@ const FAQ = () => {
                   onChange={handlePhoneChange}
                   placeholder="9876543210"
                   maxLength={10}
-                  className="w-full bg-blue-950/30 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all text-sm"
+                  className="w-full bg-blue-950/35 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/25 transition-all duration-300 text-sm"
                   required
                 />
               </div>
@@ -244,7 +353,7 @@ const FAQ = () => {
                   name="message"
                   placeholder="Tell us about your business and goals..."
                   rows="4"
-                  className="w-full bg-blue-950/30 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-1 focus:ring-yellow-400 transition-all text-sm resize-none"
+                  className="w-full bg-blue-950/35 border border-blue-500/30 rounded-xl px-4 py-3 text-white placeholder-white/40 focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400/25 transition-all duration-300 text-sm resize-none"
                   required
                 />
               </div>
@@ -252,14 +361,18 @@ const FAQ = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-yellow-400 text-black font-extrabold py-3.5 rounded-xl hover:bg-yellow-300 shadow-lg shadow-yellow-400/20 transition-all duration-300 transform active:scale-95 cursor-pointer disabled:opacity-50"
+                className="w-full bg-yellow-400 text-black font-extrabold py-3.5 rounded-xl hover:bg-yellow-300 hover:-translate-y-0.5 shadow-lg shadow-yellow-400/20 transition-all duration-300 transform active:scale-95 cursor-pointer disabled:opacity-50 disabled:hover:translate-y-0"
               >
                 {isSubmitting ? "Sending..." : "Send Message"}
               </button>
 
-              {/* Status Message Display */}
+              {/* Smooth Status Message Display */}
               {result.text && (
                 <p
+                  style={{
+                    animation:
+                      "statusFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) both",
+                  }}
                   className={`text-center text-sm font-semibold mt-3 ${
                     result.type === "success"
                       ? "text-yellow-400"

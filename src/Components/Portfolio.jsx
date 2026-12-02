@@ -99,11 +99,11 @@ const Portfolio = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="flex items-center justify-center gap-4 mb-16">
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-r from-transparent to-yellow-400 rounded-full" />
+          <div className="h-0.5 w-12 sm:w-24 bg-linear-to-r from-transparent to-yellow-400 rounded-full" />
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-white text-center">
             Our <span className="text-yellow-400">Portfolio</span>
           </h2>
-          <div className="h-0.5 w-12 sm:w-24 bg-gradient-to-l from-transparent to-yellow-400 rounded-full" />
+          <div className="h-0.5 w-12 sm:w-24 bg-linear-to-l from-transparent to-yellow-400 rounded-full" />
         </div>
 
         {/* Portfolio Cards Grid */}
@@ -117,7 +117,7 @@ const Portfolio = () => {
               style={{
                 animationDelay: isVisible ? `${index * 140}ms` : "0ms",
               }}
-              className={`group relative bg-gradient-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 rounded-2xl overflow-hidden shadow-xl hover:border-yellow-400/80 hover:shadow-2xl hover:shadow-yellow-400/10 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between ${
+              className={`group relative bg-linear-to-br from-blue-950/80 via-zinc-950 to-black border border-blue-500/30 rounded-2xl overflow-hidden shadow-xl hover:border-yellow-400/80 hover:shadow-2xl hover:shadow-yellow-400/10 transition-all duration-300 transform hover:-translate-y-2 flex flex-col justify-between ${
                 isVisible ? "animate-portfolio-card" : "opacity-0"
               }`}
             >
@@ -132,7 +132,7 @@ const Portfolio = () => {
                 {/* Diagonal Light Sweep on Hover */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-[140%] animate-shine-sweep"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-linear-to-r from-transparent via-white/20 to-transparent -translate-x-[140%] animate-shine-sweep"
                 />
 
                 {/* Overlay Badge */}
@@ -146,7 +146,7 @@ const Portfolio = () => {
               </div>
 
               {/* Content Details */}
-              <div className="p-6 flex flex-col justify-between flex-grow">
+              <div className="p-6 flex flex-col justify-between grow">
                 <div>
                   <h3 className="text-xl font-bold text-white group-hover:text-yellow-400 transition-colors duration-300 mb-2">
                     {project.title}
